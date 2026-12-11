@@ -1,1 +1,122 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Construct Game - Login</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      font-family: Arial, sans-serif;
+      background: #f3f6fa;
+      color: #243047;
+    }
+    main {
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 28px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px #0001;
+    }
+    input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: 1px solid #ccd3df;
+      border-radius: 7px;
+    }
+    button {
+      padding: 11px 16px;
+      margin: 5px;
+      border: 0;
+      border-radius: 7px;
+      background: #2864d7;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .5; }
+    [hidden] { display: none !important; }
+    #status { color: #52647d; }
+    table { width: 100%; text-align: left; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>My Construct Game</h1>
+  <p id="status">Loading account system...</p>
+
+  <div id="google-signin">
+    <button id="google" type="button">Sign in with Google</button>
+  </div>
+
+  <form id="credentials">
+    <h2>Login or Create Account</h2>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" required>
+
+    <button type="submit">Sign In</button>
+    <button id="signup" type="button">Create Account</button>
+    <button id="recover" type="button">Forgot Password?</button>
+  </form>
+
+  <form id="set-password" hidden>
+    <h2>Set Your Password</h2>
+    <input id="new-password" type="password"
+      minlength="8" required placeholder="New password">
+    <button type="submit">Save Password</button>
+  </form>
+
+  <section id="signed-in" hidden>
+    <h2>Welcome, <span id="alias"></span>!</h2>
+    <button id="logout" type="button">Sign Out</button>
+
+    <h2>Your Game</h2>
+    <p>Your account is ready. Launch your game below.</p>
+    <a href="/play.html">
+      <button type="button">Play Game</button>
+    </a>
+
+    <hr>
+    <h2>Game Progress</h2>
+
+    <label>Game ID</label>
+    <input id="game" value="my-game">
+
+    <label>Score</label>
+    <input id="score" type="number" value="120">
+
+    <label>Level</label>
+    <input id="level" type="number" value="3">
+
+    <label>Coins</label>
+    <input id="coins" type="number" value="8">
+
+    <button data-action="save">Save Progress</button>
+    <button data-action="load">Load Progress</button>
+    <button data-action="submit">Submit Score</button>
+    <button data-action="leaderboard">Leaderboard</button>
+
+    <pre id="result">Responses appear here.</pre>
+
+    <h3>Leaderboard</h3>
+    <table>
+      <thead>
+        <tr><th>Player</th><th>Score</th><th>Updated</th></tr>
+      </thead>
+      <tbody id="scores"></tbody>
+    </table>
+  </section>
+</main>
+
+<script type="module" src="/account.js"></script>
+</body>
+</html>
